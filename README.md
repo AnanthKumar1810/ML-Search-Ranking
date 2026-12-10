@@ -1,5 +1,11 @@
 # 🔍 Search Ranking Model — LambdaMART
 
+## Review the project
+
+**Inspect what changed in search ranking.** Read the dataset and results sections together, then trace query groups from training to inference. Reproduction requires the dataset and an exported model.
+
+[Training](train.py) · [Inference](inference.py) · [Reported results](#results)
+
 > **Resume Bullet:** Built a learning-to-rank model using LambdaMART on 2M+ query-doc pairs. Improved NDCG@10 by 18% over BM25 baseline in offline evaluation.
 
 ---
