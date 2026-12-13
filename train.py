@@ -48,7 +48,7 @@ def main():
         seed=args.seed,
     )
     splits = train_val_test_split(X, y, qids, seed=args.seed)
-    save_splits(splits)
+    save_splits(splits, os.path.join(args.output_dir, 'splits.npz'))
 
     X_tr, y_tr, q_tr = splits["train"]
     X_val, y_val, q_val = splits["val"]

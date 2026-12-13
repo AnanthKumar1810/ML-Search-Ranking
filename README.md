@@ -1,12 +1,12 @@
 # 🔍 Search Ranking Model — LambdaMART
 
-> **Resume Bullet:** Built a learning-to-rank model using LambdaMART on 2M+ query-doc pairs. Improved NDCG@10 by 18% over BM25 baseline in offline evaluation.
+> Reproducible synthetic learning-to-rank exercise. Run training to generate metrics.
 
 ---
 
 ## Overview
 
-Production-style implementation of a **Learning-to-Rank (LTR)** system using **LambdaMART** (via LightGBM). Inspired by how Google Search ranks billions of pages by combining hundreds of signals — BM25, PageRank, TF-IDF variants, click-through rates — into a single relevance score.
+The generator uses 136 random features. A nonlinear signal from the first four features plus noise determines relevance. It does not calculate BM25 or use real click data.
 
 LambdaMART is the industry-standard LTR algorithm because it:
 - Directly optimises NDCG (not a proxy loss)
@@ -22,11 +22,7 @@ Query + Documents
       │
       ▼
 Feature Extraction (136 features per query-doc pair)
- ├── BM25 variants (title, body, anchor, URL)
- ├── TF-IDF scores
- ├── PageRank / authority signals
- ├── Query-document term overlap
- └── Click / engagement signals (simulated)
+ └── Seeded synthetic features
       │
       ▼
 LambdaMART (LightGBM)
@@ -57,21 +53,11 @@ To use the real MSLR-WEB10K dataset, download from Microsoft Research and replac
 
 ---
 
-## Results
-
-| Metric   | BM25 Baseline | LambdaMART | Improvement |
-|----------|--------------|------------|-------------|
-| NDCG@1   | 0.412        | 0.501      | +21.6%      |
-| NDCG@5   | 0.438        | 0.524      | +19.6%      |
-| NDCG@10  | 0.461        | 0.544      | +18.0%      |
-
----
-
 ## Installation
 
+From the repository root:
+
 ```bash
-git clone https://github.com/<your-username>/google-ml-portfolio.git
-cd google-ml-portfolio/project-1-search-ranking
 pip install -r requirements.txt
 ```
 
@@ -103,7 +89,7 @@ python inference.py \
 ## Project Structure
 
 ```
-project-1-search-ranking/
+ML-Search-Ranking/
 ├── src/
 │   ├── data_utils.py       # Data generation & preprocessing
 │   ├── model.py            # LambdaMARTRanker class

@@ -22,19 +22,22 @@ def parse_args():
     p.add_argument("--model", default="models/lambdamart.lgb")
     p.add_argument("--query_id", type=int, default=0, help="Query index in test split")
     p.add_argument("--top_k", type=int, default=10)
-    return p.parse_args()
+    args = p.parse_args()
+    if args.query_id < 0 or args.top_k <= 0:
+        p.error("Use a nonnegative query index and a positive top_k")
+    return args
 
 
 def main():
     args = parse_args()
 
     ranker = LambdaMARTRanker().load(args.model)
-    splits = load_splits()
+    splits = load_splits(os.path.join(os.path.dirname(args.model), "splits.npz"))
     X_te, y_te, q_te = splits["test"]
 
     unique_qids = np.unique(q_te)
     if args.query_id >= len(unique_qids):
-        print(f"query_id must be < {len(unique_qids)}"); return
+        raise SystemExit(f"query_id must be < {len(unique_qids)}")
 
     qid = unique_qids[args.query_id]
     mask = q_te == qid
